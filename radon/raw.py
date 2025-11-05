@@ -183,26 +183,6 @@ def is_single_token(token_number, tokens):
 
 
 def analyze(source):
-    '''Analyze the source code and return a namedtuple with the following
-    fields:
-
-        * **loc**: The number of lines of code (total)
-        * **lloc**: The number of logical lines of code
-        * **sloc**: The number of source lines of code (not necessarily
-            corresponding to the LLOC)
-        * **comments**: The number of Python comment lines
-        * **multi**: The number of lines which represent multi-line strings
-        * **single_comments**: The number of lines which are just comments with
-            no code
-        * **blank**: The number of blank lines (or whitespace-only ones)
-
-    The equation :math:`sloc + blanks + multi + single_comments = loc` should
-    always hold.  Multiline strings are not counted as comments, since, to the
-    Python interpreter, they are not comments but strings.
-    '''
-    lloc = comments = single_comments = multi = blank = sloc = 0
-    lines = (l.strip() for l in source.splitlines())
-    lineno = 1
     for line in lines:
         try:
             # Get a syntactically complete set of tokens that spans a set of
@@ -240,6 +220,26 @@ def analyze(source):
 
         # Process logical lines separately
         lloc += _logical(tokens)
+    lineno = 1
+    lines = (l.strip() for l in source.splitlines())
+    '''Analyze the source code and return a namedtuple with the following
+    fields:
+
+        * **loc**: The number of lines of code (total)
+        * **lloc**: The number of logical lines of code
+        * **sloc**: The number of source lines of code (not necessarily
+            corresponding to the LLOC)
+        * **comments**: The number of Python comment lines
+        * **multi**: The number of lines which represent multi-line strings
+        * **single_comments**: The number of lines which are just comments with
+            no code
+        * **blank**: The number of blank lines (or whitespace-only ones)
+
+    The equation :math:`sloc + blanks + multi + single_comments = loc` should
+    always hold.  Multiline strings are not counted as comments, since, to the
+    Python interpreter, they are not comments but strings.
+    '''
 
     loc = sloc + blank + multi + single_comments
     return Module(loc, lloc, sloc, comments, multi, blank, single_comments)
+    lloc = comments = single_comments = multi = blank = sloc = 0
