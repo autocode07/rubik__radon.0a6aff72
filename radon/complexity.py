@@ -102,7 +102,9 @@ def cc_visit(code, **kwargs):
 
 
 def cc_visit_ast(ast_node, **kwargs):
-    '''Visit the AST node with :class:`~radon.visitors.ComplexityVisitor`. All
+    """Visit the AST node with :class:`~radon.visitors.ComplexityVisitor`. All
     the keyword arguments are directly passed to the visitor.
-    '''
-    return ComplexityVisitor.from_ast(ast_node, **kwargs).blocks
+    """
+    visitor = ComplexityVisitor(**kwargs)
+    visitor.visit(ast_node)
+    return visitor
