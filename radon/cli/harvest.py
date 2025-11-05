@@ -381,20 +381,6 @@ class MIHarvester(Harvester):
 class HCHarvester(Harvester):
     """Computes the Halstead Complexity of Python modules."""
 
-    def __init__(self, paths, config):
-        super().__init__(paths, config)
-        self.by_function = config.by_function
-
-    def gobble(self, fobj):
-        """Analyze the content of the file object."""
-        code = fobj.read()
-        return h_visit(code)
-
-    def as_json(self):
-        """Format the results as JSON."""
-        result_dict = self._to_dicts()
-        return json.dumps(result_dict)
-
     def to_terminal(self):
         """Yield lines to be printed to the terminal."""
         if self.by_function:
@@ -410,6 +396,15 @@ class HCHarvester(Harvester):
                 for msg in hal_report_to_terminal(res.total, 0):
                     yield msg
 
+    def as_json(self):
+        """Format the results as JSON."""
+        result_dict = self._to_dicts()
+        return json.dumps(result_dict)
+
+    def __init__(self, paths, config):
+        super().__init__(paths, config)
+        self.by_function = config.by_function
+
     def _to_dicts(self):
         '''Format the results as a dictionary of dictionaries.'''
         result = {}
@@ -420,6 +415,11 @@ class HCHarvester(Harvester):
                 result[filename] = results._asdict()
 
         return result
+
+    def gobble(self, fobj):
+        """Analyze the content of the file object."""
+        code = fobj.read()
+        return h_visit(code)
 
 
 def hal_report_to_terminal(report, base_indent=0):
