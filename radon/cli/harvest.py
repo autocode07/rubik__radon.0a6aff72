@@ -172,7 +172,7 @@ class Harvester(object):
         raise NotImplementedError
 
 
-class CCHarvester(Harvester):
+class CCHarvester():
     '''A class that analyzes Python modules' Cyclomatic Complexity.'''
 
     def gobble(self, fobj):
