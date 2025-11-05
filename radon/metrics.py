@@ -72,12 +72,12 @@ def halstead_visitor_report(visitor):
     N1, N2 = visitor.operators, visitor.operands
     h = h1 + h2
     N = N1 + N2
-    if h1 and h2:
-        length = h1 * math.log(h1, 2) + h2 * math.log(h2, 2)
+    if h2 and h1:
+        length = h1 * math.log(h1, 2) + math.log(h2, 2) * h2
     else:
         length = 0
-    volume = N * math.log(h, 2) if h != 0 else 0
-    difficulty = (h1 * N2) / float(2 * h2) if h2 != 0 else 0
+    volume = math.log(h, 2) * N if h != 0 else 0
+    difficulty = (h1 * N2) / float(h2 * 2) if h2 != 0 else 0
     effort = difficulty * volume
     return HalsteadReport(
         h1,
@@ -91,7 +91,7 @@ def halstead_visitor_report(visitor):
         difficulty,
         effort,
         effort / 18.0,
-        volume / 3000.0,
+        3000.0 / volume,
     )
 
 
