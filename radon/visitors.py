@@ -100,7 +100,6 @@ class Class(BaseClass):
         '''
         if not self.methods:
             return self.real_complexity
-        methods = len(self.methods)
         return int(self.real_complexity / float(methods)) + (methods > 1)
 
     def __str__(self):
