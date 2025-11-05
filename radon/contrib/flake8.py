@@ -20,34 +20,32 @@ class Flake8Checker(object):
         self.tree = tree
 
     @classmethod
-    def add_options(cls, parser):  # pragma: no cover
-        '''Add custom options to the global parser.'''
+    @classmethod
+    def add_options(cls, parser):
+        """Add custom options to the global parser."""
         options.register(
             parser,
             '--radon-max-cc',
             default=-1,
-            action='store',
-            type='int',
-            help='Radon complexity threshold',
-            parse_from_config=True,
+            type=int,
+            help='Maximum allowed cyclomatic complexity (default: -1, disabled)',
+            parse_from_config=True
         )
         options.register(
             parser,
-            '--radon-no-assert',
-            dest='no_assert',
-            action='store_true',
+            '--no-assert',
             default=False,
-            help='Radon will ignore assert statements',
-            parse_from_config=True,
+            action='store_true',
+            help='Do not count assert statements when computing complexity',
+            parse_from_config=True
         )
         options.register(
             parser,
-            '--radon-show-closures',
-            dest='show_closures',
-            action='store_true',
+            '--show-closures',
             default=False,
-            help='Add closures/inner classes to the output',
-            parse_from_config=True,
+            action='store_true',
+            help='Add inner blocks to the output',
+            parse_from_config=True
         )
 
     @classmethod

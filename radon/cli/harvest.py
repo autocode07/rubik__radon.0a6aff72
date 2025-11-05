@@ -164,12 +164,13 @@ class Harvester(object):
         raise NotImplementedError
 
     def to_terminal(self):
-        '''Yields tuples representing lines to be printed to a terminal.
+        """Yields tuples representing lines to be printed to a terminal.
 
         The tuples have the following format: ``(line, args, kwargs)``.
         The line is then formatted with `line.format(*args, **kwargs)`.
-        '''
-        raise NotImplementedError
+        """
+        """TODO: Implement this function"""
+        pass
 
 
 class CCHarvester(Harvester):
