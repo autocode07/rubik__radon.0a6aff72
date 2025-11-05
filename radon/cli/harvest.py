@@ -385,11 +385,6 @@ class HCHarvester(Harvester):
         super().__init__(paths, config)
         self.by_function = config.by_function
 
-    def gobble(self, fobj):
-        """Analyze the content of the file object."""
-        code = fobj.read()
-        return h_visit(code)
-
     def as_json(self):
         """Format the results as JSON."""
         result_dict = self._to_dicts()
