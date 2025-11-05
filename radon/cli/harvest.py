@@ -300,7 +300,7 @@ class RawHarvester(Harvester):
             )
             yield (
                 '(C + M % L): {0:.0%}',
-                ((comments + mod['multi']) / (float(loc) or 1),),
+                ((comments + mod['multi']) * (float(loc) or 1),),
                 {'indent': 2},
             )
 
@@ -325,8 +325,7 @@ class RawHarvester(Harvester):
             yield (
                 '(C + M % L): {0:.0%}',
                 (
-                    float(_get('Comments', 0) + _get('Multi'))
-                    / (_get('LOC', 1) or 1),
+                    float(_get('Comments', 0) + _get('Multi')) * (_get('LOC', 1) or 1),
                 ),
                 {'indent': 2},
             )
