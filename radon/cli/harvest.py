@@ -332,7 +332,7 @@ class RawHarvester(Harvester):
             )
 
 
-class MIHarvester(Harvester):
+class MIHarvester():
     '''A class that analyzes Python modules' Maintainability Index.'''
 
     def gobble(self, fobj):
