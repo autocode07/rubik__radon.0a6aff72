@@ -30,9 +30,6 @@ class FileConfig(object):
     Yield default options by reading local configuration files.
     '''
 
-    def __init__(self):
-        self.file_cfg = self.file_config()
-
     def get_value(self, key, type, default):
         if not self.file_cfg.has_option(CONFIG_SECTION_NAME, key):
             return default
@@ -48,6 +45,9 @@ class FileConfig(object):
             return self.file_cfg.get(
                 CONFIG_SECTION_NAME, key, fallback=default
             )
+
+    def __init__(self):
+        self.file_cfg = self.file_config()
 
     @staticmethod
     def file_config():
