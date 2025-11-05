@@ -425,26 +425,28 @@ class HalsteadVisitor(CodeVisitor):
         )
 
     def visit_FunctionDef(self, node):
-        '''When visiting functions, another visitor is created to recursively
+        """When visiting functions, another visitor is created to recursively
         analyze the function's body. We also track information on the function
         itself.
-        '''
-        func_visitor = HalsteadVisitor(context=node.name)
-
+        """
+        # Create a new visitor for this function's body
+        visitor = HalsteadVisitor(context=node.name)
+    
+        # Count the function name as an operand
+        self.operands += 1
+        self.operands_seen.add((self.context, node.name))
+    
+        # Count function parameters as operands
+        for arg in node.args.args:
+            self.operands += 1
+            self.operands_seen.add((self.context, arg.arg))
+    
+        # Visit the function body with the new visitor
         for child in node.body:
-            visitor = HalsteadVisitor.from_ast(child, context=node.name)
-            self.operators += visitor.operators
-            self.operands += visitor.operands
-            self.operators_seen.update(visitor.operators_seen)
-            self.operands_seen.update(visitor.operands_seen)
-
-            func_visitor.operators += visitor.operators
-            func_visitor.operands += visitor.operands
-            func_visitor.operators_seen.update(visitor.operators_seen)
-            func_visitor.operands_seen.update(visitor.operands_seen)
-
-        # Save the visited function visitor for later reference.
-        self.function_visitors.append(func_visitor)
+            visitor.visit(child)
+    
+        # Store the visitor for later access
+        self.function_visitors.append(visitor)
 
     def visit_AsyncFunctionDef(self, node):
         '''Async functions are similar to standard functions, so treat them as
